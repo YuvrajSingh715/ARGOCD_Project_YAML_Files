@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ds-dp
+  labels:
+    app: destination
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: destination
+  template:
+    metadata:
+      labels:
+        app: destination
+    spec:
+      containers:
+      - name: cont1
+        image: yuvraj715/destination-service-img
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: destinationservice
+spec:
+  type: LoadBalancer
+  selector:
+    app: destination
+  ports:
+    - port: 80
+      nodeport: 31433
