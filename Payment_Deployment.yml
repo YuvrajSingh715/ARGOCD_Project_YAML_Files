@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ps-dp
+  labels:
+    app: payment
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: payment
+  template:
+    metadata:
+      labels:
+        app: payment
+    spec:
+      containers:
+      - name: cont1
+        image: yuvraj715/payment-service-img
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: paymentservice
+spec:
+  type: LoadBalancer
+  selector:
+    app: payment
+  ports:
+    - port: 80
+      nodeport: 31433
