@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bs-dp
+  labels:
+    app: booking
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: booking
+  template:
+    metadata:
+      labels:
+        app: booking
+    spec:
+      containers:
+      - name: cont1
+        image: yuvraj715/booking-service-img
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mobilebankingservice
+spec:
+  type: LoadBalancer
+  selector:
+    app: booking
+  ports:
+    - port: 80
+      nodeport: 31433
