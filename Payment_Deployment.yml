@@ -28,4 +28,4 @@ spec:
     app: payment
   ports:
     - port: 80
-      nodeport: 31433
+      nodePort: 31433
